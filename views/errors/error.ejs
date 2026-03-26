@@ -1,0 +1,21 @@
+<%- include("../partials/head", { title: "MyGym | Error" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Error <%= statusCode %></h1>
+      <p class="muted"><%= message %></p>
+
+      <div class="kbd-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="/">Home</a>
+        <a class="btn btn-ghost" href="javascript:history.back()">Go Back</a>
+        <% if (statusCode === 401) { %>
+          <a class="btn btn-primary" href="/auth/login">Login</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

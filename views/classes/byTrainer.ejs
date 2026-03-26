@@ -1,0 +1,37 @@
+<%- include("../partials/head", { title: "MyGym | Trainer Classes" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Classes by Trainer</h1>
+      <p class="muted">Browse sessions for the selected trainer.</p>
+
+      <table class="table" style="margin-top:12px;">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% classes.forEach(c => { %>
+            <tr>
+              <td><a href="/classes/<%= c._id %>"><strong><%= c.title %></strong></a></td>
+              <td><%= c.category %></td>
+              <td><%= new Date(c.startDateTime).toLocaleString("en-US") %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="kbd-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="/classes">Back to Classes</a>
+        <a class="btn btn-ghost" href="/">Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

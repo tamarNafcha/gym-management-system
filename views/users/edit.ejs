@@ -1,0 +1,32 @@
+<%- include("../partials/head", { title: "MyGym | Edit Profile" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Edit Profile</h1>
+      <p class="muted">Update your personal details.</p>
+
+      <form class="form" action="/users/<%= user._id %>?_method=PUT" method="POST">
+        <div class="field">
+          <label>Full Name</label>
+          <input class="input" type="text" name="fullName" value="<%= user.fullName %>"
+                 required minlength="2" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input class="input" type="email" name="email" value="<%= user.email %>" required />
+        </div>
+
+        <div class="kbd-actions">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-ghost" href="/users/<%= user._id %>">Cancel</a>
+          <a class="btn btn-ghost" href="/">Home</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

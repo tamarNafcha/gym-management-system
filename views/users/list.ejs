@@ -1,0 +1,50 @@
+<%- include("../partials/head", { title: "MyGym | Users" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2"><%= title %></h1>
+      <p class="muted">Browse users in the system.</p>
+
+      <table class="table" style="margin-top:12px;">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th style="width:180px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr>
+              <td><strong><%= u.fullName %></strong></td>
+              <td><%= u.email %></td>
+              <td><%= u.role %></td>
+              <td>
+                <div class="kbd-actions">
+                  <% if (u.role === "trainer") { %>
+                    <a class="btn btn-ghost" href="/users/trainers/<%= u._id %>">View</a>
+                  <% } else { %>
+                    <a class="btn btn-ghost" href="/users/members/<%= u._id %>">View</a>
+                  <% } %>
+
+                  <% if (currentUser && String(currentUser._id) === String(u._id)) { %>
+                    <a class="btn btn-primary" href="/users/<%= u._id %>/edit">Edit</a>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <p class="small" style="margin-top:14px;">
+        <a href="/">Back to Home</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

@@ -1,0 +1,72 @@
+<%- include("../partials/head", { title: "MyGym | Classes" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="grid">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-pad">
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div>
+              <h1 class="h2">All Classes</h1>
+              <p class="muted">Browse upcoming sessions and stay consistent.</p>
+            </div>
+
+            <% if (currentUser && currentUser.role === "trainer") { %>
+              <a class="btn btn-accent" href="/classes/new">Create New Class</a>
+            <% } %>
+          </div>
+
+          <table class="table" style="margin-top:14px;">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Trainer</th>
+                <th>Date & Time</th>
+                <th style="width:240px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% classes.forEach(c => { %>
+                <tr>
+                  <td><a href="/classes/<%= c._id %>"><strong><%= c.title %></strong></a></td>
+                  <td><%= c.category %></td>
+                  <td>
+                    <%= c.trainer?.fullName %>
+                    <% if (c.trainer?._id) { %>
+                      <div class="small">
+                        <a href="/classes/trainer/<%= c.trainer._id %>">View trainer classes</a>
+                      </div>
+                    <% } %>
+                  </td>
+                  <td><%= new Date(c.startDateTime).toLocaleString("en-US") %></td>
+                  <td>
+                    <div class="kbd-actions">
+                      <a class="btn btn-ghost" href="/classes/<%= c._id %>">View</a>
+
+                      <% if (currentUser && currentUser.role === "trainer") { %>
+                        <a class="btn btn-primary" href="/classes/<%= c._id %>/edit">Edit</a>
+
+                        <form action="/classes/<%= c._id %>?_method=DELETE" method="POST" style="display:inline;">
+                          <button class="btn btn-accent" type="submit"
+                            onclick="return confirm('Delete this class?')">Delete</button>
+                        </form>
+                      <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+
+          <p class="small" style="margin-top:14px;">
+            <a href="/">Back to Home</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

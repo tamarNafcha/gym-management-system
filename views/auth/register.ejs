@@ -1,0 +1,39 @@
+<%- include("../partials/head", { title: "MyGym | Register" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Create Account</h1>
+      <p class="muted">Join MyGym and start scheduling your training.</p>
+
+      <form class="form" action="/auth/register" method="POST">
+        <div class="field">
+          <label>Full Name</label>
+          <input class="input" name="fullName" required minlength="2" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input class="input" name="email" type="email" required />
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input class="input" name="password" type="password" required minlength="6" />
+        </div>
+
+        <div class="kbd-actions">
+          <button class="btn btn-accent" type="submit">Register</button>
+          <a class="btn btn-ghost" href="/">Back to Home</a>
+        </div>
+      </form>
+
+      <p class="small" style="margin-top:14px;">
+        Already registered? <a href="/auth/login">Login</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

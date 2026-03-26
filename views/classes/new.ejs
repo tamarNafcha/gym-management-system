@@ -1,0 +1,60 @@
+<%- include("../partials/head", { title: "MyGym | Create Class" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Create a Class</h1>
+      <p class="muted">Add a new session to the schedule.</p>
+
+      <form class="form" method="POST" action="/classes">
+        <div class="field">
+          <label>Title</label>
+          <input class="input" name="title" required maxlength="80" />
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <input class="input" name="category" required maxlength="40" />
+        </div>
+
+        <div class="field">
+          <label>Trainer</label>
+          <select class="select" name="trainer" required>
+            <% trainers.forEach(t => { %>
+              <option value="<%= t._id %>"><%= t.fullName %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Start Date & Time</label>
+          <input class="input" type="datetime-local" name="startDateTime" required />
+        </div>
+
+        <div class="field">
+          <label>Duration (minutes)</label>
+          <input class="input" type="number" name="durationMinutes" min="10" max="180" required />
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <input class="input" name="location" maxlength="80" />
+        </div>
+
+        <div class="field">
+          <label>Notes</label>
+          <textarea class="textarea" name="notes" maxlength="400"></textarea>
+        </div>
+
+        <div class="kbd-actions">
+          <button class="btn btn-primary" type="submit">Create</button>
+          <a class="btn btn-ghost" href="/classes">Cancel</a>
+          <a class="btn btn-ghost" href="/">Home</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

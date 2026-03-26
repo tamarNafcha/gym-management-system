@@ -1,0 +1,36 @@
+<div class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="my">My</span><span class="gym">Gym</span>
+    </a>
+
+    <div class="nav-links">
+      <a class="pill" href="/classes">Classes</a>
+      <a class="pill" href="/classes/today">Today</a>
+      <a class="pill" href="/users/trainers">Trainers</a>
+      <% if (currentUser && currentUser.role==="trainer" ) { %>
+        <a class="pill" href="/users/members">Members</a>
+        <% } %>
+
+          <% if (currentUser) { %>
+            <span class="pill">
+              Signed in as <strong>
+                <%= currentUser.fullName %>
+              </strong>
+            </span>
+
+            <% if (currentUser.role==="trainer" ) { %>
+              <a class="pill" href="/users/trainers/<%= currentUser._id %>">My Profile</a>
+              <% } else { %>
+                <a class="pill" href="/users/members/<%= currentUser._id %>">My Profile</a>
+                <% } %>
+                  <form action="/auth/logout" method="POST" style="display:inline;">
+                    <button class="btn btn-ghost" type="submit">Logout</button>
+                  </form>
+                  <% } else { %>
+                    <a class="pill" href="/auth/login">Login</a>
+                    <a class="btn btn-accent" href="/auth/register">Register</a>
+                    <% } %>
+    </div>
+  </div>
+</div>

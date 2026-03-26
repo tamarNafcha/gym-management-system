@@ -1,0 +1,60 @@
+<%- include("partials/head", { title: "MyGym | Home" }) %>
+<%- include("partials/nav") %>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <div class="badge">Strength</div>
+        <div class="badge">Mobility</div>
+        <div class="badge">Consistency</div>
+      </div>
+
+      <h1 class="h1">Welcome to <span style="color:#ffd1d1; font-weight:900;">MyGym</span></h1>
+      <p class="muted" style="color:rgba(255,255,255,.9); font-size:18px; margin: 0;">
+        Stronger. Healthier. Better.
+      </p>
+
+      <div class="hero-actions">
+        <% if (!currentUser) { %>
+          <a class="btn btn-primary" href="/auth/login">Login</a>
+          <a class="btn btn-accent" href="/auth/register">Register</a>
+        <% } else { %>
+          <a class="btn btn-primary" href="/classes">Explore Classes</a>
+          <% if (currentUser.role === "trainer") { %>
+            <a class="btn btn-accent" href="/classes/new">Create a Class</a>
+          <% } %>
+        <% } %>
+      </div>
+
+      <p class="small" style="color:rgba(255,255,255,.85); margin-top: 18px;">
+        Your training, organized. Your progress, simplified.
+      </p>
+    </div>
+  </div>
+
+  <div style="height:18px;"></div>
+
+  <div class="footer-card">
+    <div class="footer-row">
+      <div>
+        <div class="h2">Contact</div>
+        <div class="small">Email: contact@mygym.com</div>
+        <div class="small">Phone: +972-50-000-0000</div>
+      </div>
+      <div>
+        <div class="h2">Location</div>
+        <div class="small">123 Fitness Ave</div>
+        <div class="small">Petah Tikva, Israel</div>
+      </div>
+      <div>
+        <div class="h2">Quick Links</div>
+        <div class="small"><a href="/classes">Classes</a></div>
+        <div class="small"><a href="/users/trainers">Trainers</a></div>
+        <div class="small"><a href="/classes/today">Today’s Schedule</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/foot") %>

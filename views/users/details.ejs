@@ -1,0 +1,31 @@
+<%- include("../partials/head", { title: "MyGym | User Details" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2"><%= user.fullName %></h1>
+      <p class="muted">Profile details.</p>
+
+      <div class="grid" style="margin-top:10px;">
+        <div class="col-12">
+          <div class="card card-pad" style="box-shadow:none;">
+            <p><strong>Email:</strong> <%= user.email %></p>
+            <p><strong>Role:</strong> <%= user.role %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kbd-actions" style="margin-top:14px;">
+        <a class="btn btn-ghost" href="javascript:history.back()">Back</a>
+        <a class="btn btn-ghost" href="/">Home</a>
+
+        <% if (currentUser && String(currentUser._id) === String(user._id)) { %>
+          <a class="btn btn-primary" href="/users/<%= user._id %>/edit">Edit Profile</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>

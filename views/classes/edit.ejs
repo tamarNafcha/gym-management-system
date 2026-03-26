@@ -1,0 +1,70 @@
+<%
+  const d = new Date(gymClass.startDateTime);
+  const pad = (n) => String(n).padStart(2, "0");
+  const localValue =
+    d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+    "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+%>
+
+<%- include("../partials/head", { title: "MyGym | Edit Class" }) %>
+<%- include("../partials/nav") %>
+
+<div class="container">
+  <div class="card">
+    <div class="card-pad">
+      <h1 class="h2">Edit Class</h1>
+      <p class="muted">Update the session details.</p>
+
+      <form class="form" action="/classes/<%= gymClass._id %>?_method=PUT" method="POST">
+        <div class="field">
+          <label>Title</label>
+          <input class="input" type="text" name="title" value="<%= gymClass.title %>" required maxlength="80" />
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <input class="input" type="text" name="category" value="<%= gymClass.category %>" required maxlength="40" />
+        </div>
+
+        <div class="field">
+          <label>Trainer</label>
+          <select class="select" name="trainer" required>
+            <% trainers.forEach(t => { %>
+              <option value="<%= t._id %>" <%= String(t._id) === String(gymClass.trainer) ? "selected" : "" %>>
+                <%= t.fullName %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Start Date & Time</label>
+          <input class="input" type="datetime-local" name="startDateTime" required value="<%= localValue %>" />
+        </div>
+
+        <div class="field">
+          <label>Duration (minutes)</label>
+          <input class="input" type="number" name="durationMinutes" value="<%= gymClass.durationMinutes %>" min="10" max="180" required />
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <input class="input" type="text" name="location" value="<%= gymClass.location || '' %>" maxlength="80" />
+        </div>
+
+        <div class="field">
+          <label>Notes</label>
+          <textarea class="textarea" name="notes" maxlength="400"><%= gymClass.notes || '' %></textarea>
+        </div>
+
+        <div class="kbd-actions">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-ghost" href="/classes/<%= gymClass._id %>">Cancel</a>
+          <a class="btn btn-ghost" href="/">Home</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/foot") %>
